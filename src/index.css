@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #FAF7F2;
+    color: #1C1208;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  ::selection {
+    background-color: #B85C30;
+    color: #FAF7F0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF7F2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B85C30;
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────── */
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes scroll-line {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes ken-burns {
+  from { transform: scale(1.0); }
+  to   { transform: scale(1.05); }
+}
+
+@keyframes spin-loader {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes draw-check {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Animation classes ─────────────────────────────────── */
+
+.shimmer-bg {
+  background: linear-gradient(90deg, #F2E8D6 25%, #E5D8C8 50%, #F2E8D6 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+.scroll-line-anim {
+  animation: scroll-line 2s ease-in-out infinite;
+}
+
+.ken-burns {
+  animation: ken-burns 14s linear forwards;
+  will-change: transform;
+}
+
+.spin-loader {
+  animation: spin-loader 1.1s linear infinite;
+}
+
+.draw-check {
+  stroke-dasharray: 100;
+  animation: draw-check 0.65s ease-out 0.1s forwards;
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Warm image overlay utility ────────────────────────── */
+
+.img-warm::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(180,100,30,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── Glass surface utility ─────────────────────────────── */
+
+.glass-dark {
+  background: rgba(24,16,10,0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 0.5px solid rgba(255,255,255,0.08);
+}
+
+.glass-light {
+  background: rgba(250,247,242,0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 0.5px solid rgba(229,216,200,0.6);
+}
+
+/* ─── Dark-section text utilities ───────────────────────── */
+
+.on-dark-eyebrow {
+  color: #C49A3C;
+  letter-spacing: 0.14em;
+  font-size: 0.6875rem;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.on-dark-body {
+  color: rgba(250,247,240,0.65);
+}
